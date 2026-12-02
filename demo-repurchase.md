@@ -1,12 +1,14 @@
-# 上手案例：30 日复购率，为什么不能直接用 3÷6？
+# 上手案例：区分观察成熟度，计算 30 日复购率
 
 这是一份**纯合成演示数据**，不含真实客户，也不代表真实业务收益。计算结果由仓库现有 `cohort_repurchase.py` 实际执行产生；助手组织答案的措辞可能因宿主和模型不同而变化。
+
+**验证范围**：已在 Python 3.9.6 下核对脚本输出，并检查重复订单去重、30 日边界后一秒排除、历史不完整时拒算。尚未完成具体宿主中的 Skill 安装到助手执行的端到端验证，下面的助手提问是试用指引。本例不用于估计真实客户表现。
 
 ## 问题与输入
 
 > 截至 2026 年 2 月 15 日，1 月首购客户的 30 日复购率是多少？请区分观察期完整和不完整的客户，说明分子、分母与局限。
 
-[下载输入 JSON](demo-repurchase-input.json) · [查看脚本实际输出](demo-repurchase-result.json)
+[打开输入 JSON 原始文件](https://raw.githubusercontent.com/hzzhaoyang/data-analysis-general/49ec8011e019b512340c5129ed4de49295ff3483/demo-repurchase-input.json)（另存为 `demo-repurchase-input.json`） · [查看脚本实际输出](demo-repurchase-result.json)
 
 全部时间均为北京时间 00:00。首购范围为 `[2026-01-01, 2026-02-01)`，统计截止为 `2026-02-15 00:00+08:00`；复购窗口为首购后经过的 30×24 小时，含边界时刻。
 
@@ -51,8 +53,13 @@
 ```bash
 git clone https://github.com/hzzhaoyang/data-analysis-general.git
 cd data-analysis-general
+git checkout --detach 49ec8011e019b512340c5129ed4de49295ff3483
 python3 scripts/cohort_repurchase.py demo-repurchase-input.json
 ```
+
+此处固定提交版本，以复现同一份输入、脚本与输出；与安装 v0.0.7 发布包是两条试用路径。固定版本的用途见 [GitHub 官方说明](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)。
+
+若报 `unknown business timezone`，检查 `Asia/Shanghai` 是否可用；缺少系统时区数据时，在当前 Python 环境安装 `tzdata` 后重试。依赖机制见 [Python 官方说明](https://docs.python.org/3/library/zoneinfo.html#data-sources)。
 
 成功时退出码为 `0`，输出应包括：
 
