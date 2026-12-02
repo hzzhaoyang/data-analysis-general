@@ -1,0 +1,36 @@
+{
+  "bounds_policy": "unverified",
+  "bounds_type": "not_established",
+  "counts": {
+    "cohort_customers": 6,
+    "immature_customers": 2,
+    "immature_observed_repeat_customers": 1,
+    "mature_customers": 4,
+    "mature_repeat_customers": 2
+  },
+  "definition_ref": "演示口径：valid=true 的独立订单；每个客户 ID 表示同一客户，覆盖其全部演示购买历史；N 日为经过的 N×24 小时",
+  "full_cohort_rate_bounds": null,
+  "input_sha256": "fbc481c507d56619ea33577889d7eed315fcf58e4bcab80c4248fb0bed5bcd0c",
+  "mature_repeat_rate": 0.5,
+  "method_version": "cohort-repurchase/0.2.0",
+  "quality": {
+    "after_cutoff": 0,
+    "exact_duplicates": 0,
+    "input_rows": 10,
+    "invalid_orders": 0
+  },
+  "scope": {
+    "cohort_end": "2026-02-01T00:00:00+08:00",
+    "cohort_start": "2026-01-01T00:00:00+08:00",
+    "cutoff": "2026-02-15T00:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "window_days": 30
+  },
+  "source_ref": "demo-repurchase-input.json：纯合成演示数据，非真实客户",
+  "stability_ref": null,
+  "status": "ok",
+  "warnings": [
+    "immature_followup",
+    "future_refunds_or_history_revisions_not_ruled_out"
+  ]
+}

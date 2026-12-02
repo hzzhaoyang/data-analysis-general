@@ -1,0 +1,75 @@
+{
+  "schema_version": "2",
+  "source_ref": "demo-repurchase-input.json：纯合成演示数据，非真实客户",
+  "definition_ref": "演示口径：valid=true 的独立订单；每个客户 ID 表示同一客户，覆盖其全部演示购买历史；N 日为经过的 N×24 小时",
+  "timezone": "Asia/Shanghai",
+  "cutoff": "2026-02-15T00:00:00+08:00",
+  "validity_as_of": "2026-02-15T00:00:00+08:00",
+  "history_complete": true,
+  "window_days": 30,
+  "cohort_start": "2026-01-01T00:00:00+08:00",
+  "cohort_end": "2026-02-01T00:00:00+08:00",
+  "bounds_policy": "unverified",
+  "orders": [
+    {
+      "order_id": "A-1",
+      "customer_id": "A",
+      "purchased_at": "2026-01-01T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "A-2",
+      "customer_id": "A",
+      "purchased_at": "2026-01-10T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "B-1",
+      "customer_id": "B",
+      "purchased_at": "2026-01-02T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "C-1",
+      "customer_id": "C",
+      "purchased_at": "2026-01-03T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "C-2",
+      "customer_id": "C",
+      "purchased_at": "2026-02-10T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "D-1",
+      "customer_id": "D",
+      "purchased_at": "2026-01-05T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "D-2",
+      "customer_id": "D",
+      "purchased_at": "2026-02-04T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "E-1",
+      "customer_id": "E",
+      "purchased_at": "2026-01-25T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "E-2",
+      "customer_id": "E",
+      "purchased_at": "2026-02-01T00:00:00+08:00",
+      "valid": true
+    },
+    {
+      "order_id": "F-1",
+      "customer_id": "F",
+      "purchased_at": "2026-01-28T00:00:00+08:00",
+      "valid": true
+    }
+  ]
+}
